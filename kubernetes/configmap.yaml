@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-pipeline-config
+  namespace: devops-app
+  labels:
+    app: devops-pipeline-app
+    component: config
+data:
+  # Application configuration
+  NODE_ENV: "production"
+  PORT: "3000"
+  LOG_LEVEL: "info"
+  
+  # Feature flags
+  ENABLE_METRICS: "true"
+  ENABLE_HEALTH_CHECK: "true"
+  
+  # Application settings
+  APP_NAME: "DevOps Pipeline Demo"
+  APP_DESCRIPTION: "Node.js application for DevOps pipeline demonstration"
+  
+  # Security settings (non-sensitive)
+  HELMET_ENABLED: "true"
+  CORS_ORIGIN: "http://localhost:3000"
+  
+  # Performance settings
+  CACHE_TTL: "300"
+  REQUEST_TIMEOUT: "30000"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: devops-pipeline-secrets
+  namespace: devops-app
+  labels:
+    app: devops-pipeline-app
+    component: secrets
+type: Opaque
+data:
+  # These should be actual base64 encoded values in production
+  # For demo purposes, these are placeholder values
+  DATABASE_PASSWORD: ZGVtby1wYXNzd29yZA==  # demo-password
+  JWT_SECRET: ZGVtby1qd3Qtc2VjcmV0        # demo-jwt-secret
+  API_KEY: ZGVtby1hcGkta2V5              # demo-api-key
