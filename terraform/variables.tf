@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region for resources"
   type        = string
-  default     = "us-west-2"
+  default     = "us-east-1"
 }
 
 variable "project_name" {
@@ -37,7 +37,7 @@ variable "instance_type" {
 variable "public_key" {
   description = "Public key for EC2 instances"
   type        = string
-  default     = ""
+  default     = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDgBIiz3msxB2+ZOU+wIcdKAllImquUL7vxJQ0HBROobxi57j7HZAGSzfs8EG4DP963mnefNdwwcc2qkv8dXiu9jpypnNmhuKwbpODoquzr6rXXCwHZOkSO9XJbSgxPZobisk+RkT9QuoZa9AmoV+rWJRQ9mEC0IRTaeXBTz/NeuOh/8QGGiKeFj1mSK8AaQQ/k6xjkz96QAAOxxocbfl1EPtFbfrGQDKB2DLIuq7ayWDo2kxac/U2zB5xIeboF1Wm4PS0FWTtk4WRo85c2xIT/DOExW8Va8rsrFG7Ck0tsDgz2nHvvzumyUNcNWRqiXZ9tnKDI1QojUfkGG/8HDOZH user@pc"
 }
 
 variable "allowed_cidr_blocks" {
